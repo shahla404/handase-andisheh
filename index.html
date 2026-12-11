@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هندسه اندیشه | آموزش هوشمند ریاضی</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+:root{--navy:#101d3a;--blue:#3657d6;--purple:#7356d8;--gold:#e8b84d;--ink:#17213a;--muted:#6d7890;--bg:#f6f8fc;--white:#fff;--line:#e7ebf3;--green:#16a67a}
+*{box-sizing:border-box}body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+.math-motif{position:relative;isolation:isolate;overflow:hidden}
+.math-motif:after{content:"∑   π   √   ∞   ∫   Δ   x²   ÷   ×";position:absolute;z-index:-1;inset:auto 0 0 0;height:100%;display:flex;align-items:center;justify-content:space-around;flex-wrap:wrap;gap:26px;color:#3657d6;opacity:.045;font-size:clamp(28px,5vw,58px);font-weight:900;letter-spacing:8px;pointer-events:none}
+.logo{position:relative}.logo:after{content:"π";position:absolute;font-size:11px;right:-4px;top:-7px;color:var(--gold);background:var(--navy);border:2px solid white;border-radius:50%;width:17px;height:17px;display:grid;place-items:center}
+.math-symbol{position:absolute;color:#526de0;opacity:.22;font-weight:900;pointer-events:none}
+
+a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer;border:0}
+.wrap{width:min(1160px,92%);margin:auto}.topbar{background:var(--navy);color:#dfe6ff;font-size:12px;padding:7px 0}.topbar .wrap{display:flex;justify-content:space-between;gap:12px}
+header{background:#ffffffed;backdrop-filter:blur(12px);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;color:var(--navy);font-size:20px}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,var(--blue),var(--purple));color:white;display:grid;place-items:center;font-size:24px;box-shadow:0 7px 18px #3657d633}.navlinks{display:flex;gap:24px;color:#46516b;font-size:14px}.navlinks a:hover{color:var(--blue)}.actions{display:flex;gap:9px}.btn{padding:10px 18px;border-radius:12px;font-weight:700;font-size:13px;transition:.2s}.btn-primary{background:var(--blue);color:white;box-shadow:0 8px 18px #3657d633}.btn-primary:hover{transform:translateY(-2px)}.btn-light{background:#eef1fb;color:var(--navy)}
+.hero{padding:66px 0 52px;background:radial-gradient(circle at 8% 10%,#e9e5ff 0,transparent 28%),radial-gradient(circle at 95% 35%,#e4efff 0,transparent 25%),linear-gradient(180deg,#fff,#f6f8fc)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:45px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--blue);background:#edf0ff;padding:7px 13px;border-radius:30px;font-size:12px;font-weight:800}.hero h1{font-size:clamp(32px,4vw,51px);line-height:1.45;margin:18px 0 12px;color:var(--navy);font-weight:900}.hero h1 span{color:var(--blue)}.hero p{color:var(--muted);font-size:16px;max-width:570px;margin:0 0 25px}.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}.hero-note{font-size:12px;color:#8791a6;margin-top:18px}
+.visual{min-height:360px;position:relative;display:grid;place-items:center}.orbit{width:320px;height:320px;border-radius:50%;background:linear-gradient(145deg,#e7eaff,#f5edff);position:absolute}.orbit:before,.orbit:after{content:"";position:absolute;border:1px dashed #9ba8e9;border-radius:50%;inset:30px}.orbit:after{inset:70px}.math-card{position:relative;background:white;border:1px solid #edf0f7;border-radius:24px;padding:24px;width:min(350px,90%);box-shadow:0 25px 65px #1a2c5b20;transform:rotate(-3deg)}.math-card .tag{font-size:11px;color:var(--purple);font-weight:800}.math-card .formula{font-size:30px;text-align:center;color:var(--navy);font-weight:800;margin:18px 0}.math-card .mini-row{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:12px}.float{position:absolute;background:white;padding:11px 15px;border-radius:14px;box-shadow:0 12px 30px #1a2c5b18;font-size:12px;font-weight:800}.f1{top:32px;right:4px;color:var(--green)}.f2{bottom:38px;left:2px;color:var(--purple)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:10px}.stat{background:white;border:1px solid var(--line);padding:17px;border-radius:16px;text-align:center}.stat strong{display:block;color:var(--navy);font-size:21px}.stat small{color:var(--muted);font-size:11px}
+section{padding:62px 0}.section-head{text-align:center;margin-bottom:30px}.section-head .kicker{color:var(--purple);font-size:12px;font-weight:900}.section-head h2{margin:5px 0;color:var(--navy);font-size:29px}.section-head p{margin:0;color:var(--muted);font-size:14px}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.role{background:white;border:1px solid var(--line);border-radius:20px;padding:25px;transition:.2s}.role:hover{transform:translateY(-4px);box-shadow:0 18px 35px #1a2c5b10}.icon{width:48px;height:48px;border-radius:15px;background:#edf0ff;display:grid;place-items:center;font-size:23px;margin-bottom:14px}.role h3{margin:0 0 7px;color:var(--navy)}.role p{font-size:13px;color:var(--muted);margin:0 0 15px}.text-link{color:var(--blue);font-size:13px;font-weight:800}
+.grades{background:#fff}.grade-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.grade{border:1px solid var(--line);border-radius:17px;padding:18px 8px;text-align:center;background:#fff}.grade b{display:block;font-size:18px;color:var(--navy)}.grade span{font-size:11px;color:var(--muted)}.grade.active{border-color:#b9c5ff;background:#f4f6ff}.soon{display:inline-block;margin-top:7px;background:#fff4d9;color:#9b6b08;padding:3px 8px;border-radius:20px;font-size:10px!important}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature{padding:20px;background:#fff;border:1px solid var(--line);border-radius:18px}.feature .icon{margin-bottom:10px}.feature h3{margin:0 0 5px;font-size:16px}.feature p{margin:0;color:var(--muted);font-size:12px}
+.founder{background:linear-gradient(120deg,#101d3a,#243c77);color:white;padding:48px 0}.founder-grid{display:grid;grid-template-columns:150px 1fr;gap:25px;align-items:center}.portrait{width:135px;height:135px;border-radius:50%;border:4px solid #ffffff50;background:linear-gradient(135deg,#d9e2ff,#f1e7ff);display:grid;place-items:center;color:#243c77;font-size:42px;font-weight:900}.founder h2{margin:0 0 5px;font-size:25px}.founder p{margin:0;color:#d4defa;font-size:14px}.founder .label{font-size:11px;color:#f4cd72;font-weight:800}
+.cta{background:#f1f3ff;border:1px solid #e1e6ff;border-radius:24px;padding:35px;text-align:center}.cta h2{margin:0 0 8px;color:var(--navy)}.cta p{margin:0 0 18px;color:var(--muted);font-size:14px}
+footer{background:#0d1831;color:#d8e0f6;padding:38px 0 20px}.foot{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}.foot strong{font-size:19px}.foot p{font-size:12px;color:#aab7d7;max-width:390px}.copy{border-top:1px solid #ffffff1a;margin-top:24px;padding-top:14px;font-size:11px;color:#8998bb}
+.modal{position:fixed;inset:0;background:#0b153bcc;display:none;place-items:center;z-index:30;padding:20px}.modal.show{display:grid}.modal-box{background:white;border-radius:22px;padding:26px;max-width:420px;width:100%;text-align:center}.modal-box h3{margin:0 0 8px}.modal-box p{color:var(--muted);font-size:13px}.close{background:#edf0f7;padding:8px 15px;border-radius:10px;margin-top:8px}
+@media(max-width:850px){.navlinks{display:none}.hero-grid{grid-template-columns:1fr}.visual{min-height:300px}.roles{grid-template-columns:1fr}.grade-grid{grid-template-columns:repeat(3,1fr)}.features{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.topbar .wrap{font-size:10px}.nav{height:66px}.brand{font-size:17px}.actions .btn-light{display:none}.hero{padding:42px 0 35px}.hero p{font-size:14px}.visual{min-height:270px}.orbit{width:255px;height:255px}.math-card{padding:18px}.math-card .formula{font-size:24px}.grade-grid{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:1fr}.founder-grid{grid-template-columns:1fr;text-align:center}.portrait{margin:auto}.section-head h2{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span>فضای یادگیری هوشمند ریاضی</span><span>یادگیری • تمرین • رقابت • پیشرفت</span></div></div>
+<header><div class="wrap nav">
+<a class="brand" href="#"><span class="logo">∑</span><span>هندسه اندیشه</span></a>
+<nav class="navlinks"><a href="#roles">ورود به سامانه</a><a href="#grades">پایه‌های تحصیلی</a><a href="#features">امکانات</a><a href="#founder">درباره ما</a></nav>
+<div class="actions"><button class="btn btn-light" onclick="showModal('ورود به حساب کاربری')">ورود</button><button class="btn btn-primary" onclick="showModal('ثبت‌نام در هندسه اندیشه')">ثبت‌نام رایگان</button></div>
+</div></header>
+<main>
+<div class="hero math-motif"><span class="math-symbol" style="top:35px;left:8%;font-size:42px">√</span><span class="math-symbol" style="bottom:24px;right:4%;font-size:48px">π</span><span class="math-symbol" style="top:50%;right:48%;font-size:30px">∞</span><div class="wrap hero-grid">
+<div><span class="eyebrow">✦ یادگیری متفاوت، پیشرفت واقعی</span><h1>ریاضی را <span>بفهم،</span><br>خلاقانه یاد بگیر</h1><p>در هندسه اندیشه، ریاضی فقط یک درس نیست؛ مسیری برای کشف، تجربه و پیشرفت است. آموزش تعاملی، آزمون، رقابت و ابزارهای هوشمند در کنار هم.</p><div class="hero-buttons"><a class="btn btn-primary" href="#grades">شروع یادگیری</a><a class="btn btn-light" href="#features">آشنایی با امکانات</a></div><div class="hero-note">برای دانش‌آموزان و معلمان • محتوای نمونه رایگان</div></div>
+<div class="visual"><div class="orbit"></div><div class="math-card"><span class="tag">✦ چالش ریاضی امروز</span><div class="formula">x² + 5x + 6</div><div style="display:flex;justify-content:space-around;color:#7356d8;font-size:18px;font-weight:900;margin:-8px 0 12px"><span>√</span><span>π</span><span>∑</span><span>∞</span><span>Δ</span></div><div class="mini-row"><span>عبارت‌های جبری</span><b>⭐ ۲۰ امتیاز</b></div></div><div class="float f1">✓ یادگیری مرحله‌به‌مرحله</div><div class="float f2">✦ تمرین و رقابت</div></div>
+</div></div>
+<div class="wrap"><div class="stats"><div class="stat"><strong>۱۲</strong><small>پایه تحصیلی در نقشه راه</small></div><div class="stat"><strong>۳</strong><small>مسیر اختصاصی ورود</small></div><div class="stat"><strong>∞</strong><small>فرصت برای یادگیری</small></div><div class="stat"><strong>۱۰۰٪</strong><small>با محوریت ریاضی</small></div></div></div>
+<section id="roles"><div class="wrap"><div class="section-head"><span class="kicker">ورود به هندسه اندیشه</span><h2>از کدام مسیر وارد می‌شوی؟</h2><p>برای هر عضو، فضای اختصاصی و ابزارهای متناسب با نقش او در نظر گرفته شده است.</p></div>
+<div class="roles">
+<div class="role"><div class="icon">🎒</div><h3>دانش‌آموز</h3><p>درس‌ها را دنبال کن، تمرین حل کن، در آزمون‌ها و مسابقه‌ها شرکت کن و امتیاز بگیر.</p><button class="text-link" onclick="showModal('ورود دانش‌آموز')">ورود به پنل دانش‌آموز ←</button></div>
+<div class="role"><div class="icon">📐</div><h3>معلم</h3><p>کلاس بساز، آزمون طراحی کن، محتوای آموزشی منتشر کن و عملکرد دانش‌آموزان را ببین.</p><button class="text-link" onclick="showModal('ورود معلم')">ورود به پنل معلم ←</button></div>
+<div class="role"><div class="icon">⚙️</div><h3>مدیر سامانه</h3><p>پایه‌ها، محتوا، کاربران، امتیازها و بخش‌های مختلف مجموعه را مدیریت کن.</p><button class="text-link" onclick="showModal('ورود مدیر')">ورود به مدیریت ←</button></div>
+</div></div></section>
+<section class="grades" id="grades"><div class="wrap"><div class="section-head"><span class="kicker">نقشه یادگیری</span><h2>پایه تحصیلی‌ات را انتخاب کن</h2><p>ساختار همه پایه‌ها از ابتدا دیده می‌شود؛ محتوای هر پایه به‌تدریج فعال خواهد شد.</p></div>
+<div class="grade-grid">
+<div class="grade active"><b>هفتم</b><span>متوسطه اول</span><span class="soon">در حال آماده‌سازی</span></div>
+<div class="grade active"><b>هشتم</b><span>متوسطه اول</span><span class="soon">در حال آماده‌سازی</span></div>
+<div class="grade active"><b>نهم</b><span>متوسطه اول</span><span class="soon">در حال آماده‌سازی</span></div>
+<div class="grade"><b>دهم</b><span>متوسطه دوم</span><span class="soon">به‌زودی</span></div>
+<div class="grade"><b>یازدهم</b><span>متوسطه دوم</span><span class="soon">به‌زودی</span></div>
+<div class="grade"><b>دوازدهم</b><span>متوسطه دوم</span><span class="soon">به‌زودی</span></div>
+</div></div></section>
+<section id="features" class="math-motif"><div class="wrap"><div class="section-head"><span class="kicker">یادگیری فراتر از کتاب</span><h2>ابزارهایی برای فهم عمیق‌تر ریاضی</h2><p>امکانات اصلی سامانه در مسیر توسعه هندسه اندیشه</p></div>
+<div class="features">
+<div class="feature"><div class="icon">🧠</div><h3>آموزش تعاملی</h3><p>یادگیری مفاهیم با مثال، تمرین و فعالیت‌های مرحله‌ای.</p></div>
+<div class="feature"><div class="icon">✍️</div><h3>تخته هوشمند آموزشی</h3><p>نوشتن فرمول، رسم شکل و ضبط تدریس با خروجی MP4.</p></div>
+<div class="feature"><div class="icon">🏆</div><h3>مسابقه و امتیاز</h3><p>چالش‌های ریاضی، نشان‌ها، مأموریت‌ها و جدول رتبه‌بندی.</p></div>
+<div class="feature"><div class="icon">📝</div><h3>آزمون‌ساز</h3><p>آزمون‌های تمرینی و ارزیابی همراه با بازخورد و تحلیل.</p></div>
+<div class="feature"><div class="icon">📊</div><h3>گزارش پیشرفت</h3><p>مشاهده مسیر یادگیری، نقاط قوت و بخش‌های نیازمند تمرین.</p></div>
+<div class="feature"><div class="icon">👩‍🏫</div><h3>فضای تولید محتوا</h3><p>انتشار درس، جزوه و آزمون توسط معلمان و کسب درآمد از محتوا.</p></div>
+</div></div></section>
+<section class="founder" id="founder"><div class="wrap founder-grid"><div class="portrait">ش</div><div><span class="label">بنیان‌گذار و مدیر آموزشی</span><h2>شهلا شیری</h2><p>دبیر ریاضی با ۱۶ سال تجربه در آموزش ریاضیات و علاقه‌مند به طراحی روش‌های نوین، خلاقانه و تعاملی یادگیری.</p></div></div></section>
+<section><div class="wrap"><div class="cta"><h2>آماده‌ای ریاضی را جور دیگری تجربه کنی؟</h2><p>یادگیری را با یک قدم کوچک شروع کن؛ مسیر پیشرفت از همین‌جا آغاز می‌شود.</p><button class="btn btn-primary" onclick="showModal('شروع یادگیری در هندسه اندیشه')">شروع رایگان</button></div></div></section>
+</main>
+<footer><div class="wrap"><div class="foot"><div><strong>∑ هندسه اندیشه</strong><p>ریاضی را بفهم، خلاقانه یاد بگیر، هوشمندانه پیشرفت کن.</p></div><div><b>مسیرهای دسترسی</b><p>دانش‌آموزان　 |　 معلمان　 |　 مدیریت سامانه</p></div></div><div class="copy">© تمامی حقوق برای هندسه اندیشه محفوظ است.</div></div></footer>
+<div class="modal" id="modal" onclick="if(event.target===this)this.classList.remove('show')"><div class="modal-box"><h3 id="modalTitle"></h3><p>این بخش در نسخه نمایشی طراحی شده است. برای فعال‌سازی ورود، ثبت‌نام و پنل‌ها باید سامانه به سرور و پایگاه داده متصل شود.</p><button class="close" onclick="document.getElementById('modal').classList.remove('show')">متوجه شدم</button></div></div>
+<script>function showModal(t){document.getElementById('modalTitle').textContent=t;document.getElementById('modal').classList.add('show')}</script>
+</body></html>
